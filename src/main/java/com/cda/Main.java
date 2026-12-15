@@ -11,15 +11,19 @@ import java.io.IOException;
 
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.FieldDeclaration;
+import com.github.javaparser.ast.body.MethodDeclaration;
+import com.github.javaparser.ast.type.ClassOrInterfaceType;
+import com.github.javaparser.ast.body.Parameter;
 
 public class Main {
 
     public static void main(String[] args) throws IOException {
 
         ArrayList<JavaClass> classes = new ArrayList<>();
-        HashMap<String, List<String>> dependencies = new HashMap<>();
+        HashMap<String, Set<String>> dependencies = new HashMap<>();
         Set<String> classNames = new HashSet<>();
         List<ClassOrInterfaceDeclaration> allDeclarations = new ArrayList<>();
+        HashMap<String, Set<String>> reverseDependencies = new HashMap<>();
 
         System.out.println("Code Dependency Analyzer Started");
 
@@ -54,7 +58,7 @@ public class Main {
             List<FieldDeclaration> fieldDeclarations =
                     jsp.extractFields(declaration);
 
-            List<String> dependenciesList = new ArrayList<>();
+            Set<String> dependenciesList = new HashSet<>();
 
             for (FieldDeclaration fieldDeclaration : fieldDeclarations) {
 
@@ -63,6 +67,66 @@ public class Main {
 
                 if (classNames.contains(dependencyType)) {
                     dependenciesList.add(dependencyType);
+
+                    reverseDependencies
+                            .computeIfAbsent(dependencyType, k -> new HashSet<>())
+                            .add(className);
+                }
+            }
+            List<ClassOrInterfaceType> classOrInterfaceTypes =
+                    jsp.extractInheritance(declaration);
+
+            for (ClassOrInterfaceType inheritedType : classOrInterfaceTypes) {
+
+                String dependencyType = inheritedType.toString();
+
+                if (classNames.contains(dependencyType)) {
+                    dependenciesList.add(dependencyType);
+
+                    reverseDependencies
+                            .computeIfAbsent(dependencyType, k -> new HashSet<>())
+                            .add(className);
+                }
+            }
+            List<ClassOrInterfaceType> classOrInterfaceTypes2 =
+                    jsp.extractImplementedTypes(declaration);
+
+            for (ClassOrInterfaceType implementedType : classOrInterfaceTypes2) {
+
+                String dependencyType = implementedType.toString();
+
+                if (classNames.contains(dependencyType)) {
+                    dependenciesList.add(dependencyType);
+
+                    reverseDependencies
+                            .computeIfAbsent(dependencyType, k -> new HashSet<>())
+                            .add(className);
+                }
+            }
+            List<MethodDeclaration> methodDeclarations = jsp.extractMethods(declaration);
+            for (MethodDeclaration method : methodDeclarations) {
+
+                String returnType = method.getType().toString();
+
+                if (classNames.contains(returnType)) {
+                    dependenciesList.add(returnType);
+
+                    reverseDependencies
+                            .computeIfAbsent(returnType, k -> new HashSet<>())
+                            .add(className);
+                }
+
+                for (Parameter parameter : method.getParameters()) {
+
+                    String dependencyType = parameter.getType().toString();
+
+                    if (classNames.contains(dependencyType)) {
+                        dependenciesList.add(dependencyType);
+
+                        reverseDependencies
+                                .computeIfAbsent(dependencyType, k -> new HashSet<>())
+                                .add(className);
+                    }
                 }
             }
 
@@ -71,6 +135,9 @@ public class Main {
 
         System.out.println("\nDependency Mapping:");
         System.out.println(dependencies);
+
+        System.out.println("\nReverse Dependency Mapping:");
+        System.out.println(reverseDependencies);
 
         System.out.println("\nTotal classes: " + classes.size());
         System.out.println("Total project class names: " + classNames.size());

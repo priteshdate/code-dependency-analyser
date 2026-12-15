@@ -1,2 +1,5 @@
-class PaymentService {
+interface Payment {
+}
+
+class PaymentService implements Payment {
 }
