@@ -1,5 +1,6 @@
-interface Payment {
-}
 
-class PaymentService implements Payment {
+class PaymentService {
+
+    private UserRepository userRepository;
+
 }

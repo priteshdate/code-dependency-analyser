@@ -24,6 +24,8 @@ public class Main {
         Set<String> classNames = new HashSet<>();
         List<ClassOrInterfaceDeclaration> allDeclarations = new ArrayList<>();
         HashMap<String, Set<String>> reverseDependencies = new HashMap<>();
+        ImpactAnalyser impactAnalyser = new ImpactAnalyser();
+        CycleDetector cycleDetector = new CycleDetector();
 
         System.out.println("Code Dependency Analyzer Started");
 
@@ -141,5 +143,34 @@ public class Main {
 
         System.out.println("\nTotal classes: " + classes.size());
         System.out.println("Total project class names: " + classNames.size());
+
+        HashMap<String, List<String>> impactResults = new HashMap<>();
+
+        for (String className : classNames) {
+            Set<String> changedClasses = new HashSet<>();
+            changedClasses.add(className);
+
+            List<String> affectedClasses = impactAnalyser.findAffectedClasses(
+                    reverseDependencies,
+                    changedClasses
+            );
+            impactResults.put(className, affectedClasses);
+        }
+        System.out.println("\nImpact Analysis:");
+        System.out.println(impactResults);
+
+        List<List<String>> detectedCycles = cycleDetector.findCycles(dependencies);
+
+        System.out.println("\nCircular Dependency Analysis:");
+
+        if (detectedCycles.isEmpty()) {
+            System.out.println("No circular dependencies found.");
+        } else {
+            System.out.println("Total cycles detected: " + detectedCycles.size());
+
+            for (int i = 0; i < detectedCycles.size(); i++) {
+                System.out.println("Cycle " + (i + 1) + ": " + detectedCycles.get(i));
+            }
+        }
     }
 }
