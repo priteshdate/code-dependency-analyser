@@ -1,11 +1,7 @@
 
 package com.cda;
 
-import java.util.HashSet;
-import java.util.Set;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 import java.nio.file.Path;
 import java.io.IOException;
 
@@ -26,6 +22,8 @@ public class Main {
         HashMap<String, Set<String>> reverseDependencies = new HashMap<>();
         ImpactAnalyser impactAnalyser = new ImpactAnalyser();
         CycleDetector cycleDetector = new CycleDetector();
+        TopologicalSorter topologicalSorter = new TopologicalSorter();
+        ProjectMetrics projectMetrics = new ProjectMetrics();
 
         System.out.println("Code Dependency Analyzer Started");
 
@@ -172,5 +170,40 @@ public class Main {
                 System.out.println("Cycle " + (i + 1) + ": " + detectedCycles.get(i));
             }
         }
+        System.out.println("\nTopological Sorting:");
+
+        List<String> sortedClasses = topologicalSorter.sortAlgo(
+                reverseDependencies,
+                classNames
+        );
+
+        if (sortedClasses.size() == classNames.size()) {
+            System.out.println("Valid processing order: " + sortedClasses);
+        }
+        System.out.println("\nProject Metrics:");
+
+        Map<String, Integer> dependencyCounts =
+                projectMetrics.calculateDependencyCount(dependencies, classNames);
+
+        Map<String, Integer> dependentCounts =
+                projectMetrics.calculateDependentCount(reverseDependencies, classNames);
+
+        System.out.println("Dependency Counts: " + dependencyCounts);
+        System.out.println("Dependent Counts: " + dependentCounts);
+
+        Map<String, Integer> couplingScores =
+                projectMetrics.calculateCoupling(dependencyCounts, dependentCounts);
+
+        System.out.println("Coupling Scores: " + couplingScores);
+
+        List<Map.Entry<String, Integer>> rankedClasses =
+                projectMetrics.rankByCoupling(couplingScores);
+
+        System.out.println("\nClass Ranking (Highest Coupling First):");
+
+        for (Map.Entry<String, Integer> entry : rankedClasses) {
+            System.out.println(entry.getKey() + " = " + entry.getValue());
+        }
     }
+
 }
