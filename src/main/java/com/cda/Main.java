@@ -24,6 +24,7 @@ public class Main {
         CycleDetector cycleDetector = new CycleDetector();
         TopologicalSorter topologicalSorter = new TopologicalSorter();
         ProjectMetrics projectMetrics = new ProjectMetrics();
+        ConsolidationAnalyser consolidationAnalyser = new ConsolidationAnalyser();
 
         System.out.println("Code Dependency Analyzer Started");
 
@@ -204,6 +205,132 @@ public class Main {
         for (Map.Entry<String, Integer> entry : rankedClasses) {
             System.out.println(entry.getKey() + " = " + entry.getValue());
         }
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("\nAvailable Classes:");
+        for (String classname : classNames) {
+            System.out.println(classname);
+        }
+
+        Set<String> selectedClasses = new HashSet<>();
+
+        System.out.println("\nEnter class names to consolidate (type 'done' when finished):");
+
+        while (true) {
+            String classname = scanner.nextLine().trim();
+
+            if (classname.equalsIgnoreCase("done")) {
+                break;
+            }
+
+            if (classNames.contains(classname)) {
+                selectedClasses.add(classname);
+            } else {
+                System.out.println("Class not found. Try again.");
+            }
+        }
+        Map<String, Set<String>> simulatedGraph =
+                consolidationAnalyser.simulateConsolidation(
+                        dependencies,
+                        classNames,
+                        selectedClasses
+                );
+
+        System.out.println("\nSimulated Dependency Graph:");
+        System.out.println(simulatedGraph);
+
+        Set<String> simulatedClassNames = new HashSet<>(simulatedGraph.keySet());
+
+        HashMap<String, Set<String>> simulatedReverseDependencies = new HashMap<>();
+
+        for (String classname : simulatedClassNames) {
+            simulatedReverseDependencies.put(classname, new HashSet<>());
+        }
+
+        for (Map.Entry<String, Set<String>> entry : simulatedGraph.entrySet()) {
+
+            String classname = entry.getKey();
+
+            for (String dependency : entry.getValue()) {
+                simulatedReverseDependencies
+                        .computeIfAbsent(dependency, k -> new HashSet<>())
+                        .add(classname);
+            }
+        }
+
+        Map<String, Integer> simulatedDependencyCounts =
+                projectMetrics.calculateDependencyCount(
+                        simulatedGraph,
+                        simulatedClassNames
+                );
+
+        Map<String, Integer> simulatedDependentCounts =
+                projectMetrics.calculateDependentCount(
+                        simulatedReverseDependencies,
+                        simulatedClassNames
+                );
+
+        Map<String, Integer> simulatedCouplingScores =
+                projectMetrics.calculateCoupling(
+                        simulatedDependencyCounts,
+                        simulatedDependentCounts
+                );
+
+        int originalTotalCoupling = 0;
+
+        for (int score : couplingScores.values()) {
+            originalTotalCoupling += score;
+        }
+
+        int simulatedTotalCoupling = 0;
+
+        for (int score : simulatedCouplingScores.values()) {
+            simulatedTotalCoupling += score;
+        }
+
+        System.out.println("\nConsolidation Comparison:");
+
+        System.out.println("Original Total Coupling: " + originalTotalCoupling);
+        System.out.println("Simulated Total Coupling: " + simulatedTotalCoupling);
+
+        if (simulatedTotalCoupling < originalTotalCoupling) {
+            System.out.println("Overall coupling decreased.");
+        } else if (simulatedTotalCoupling > originalTotalCoupling) {
+            System.out.println("Overall coupling increased.");
+        } else {
+            System.out.println("Overall coupling remained the same.");
+        }
+
+        System.out.println("\nClass-wise Coupling Changes:");
+
+        for (String classname : simulatedClassNames) {
+
+            int newScore = simulatedCouplingScores.get(classname);
+
+            System.out.println(classname + " = " + newScore);
+        }
+
+        System.out.println("\nIndividual Coupling Changes:");
+
+        for (String classname : simulatedClassNames) {
+
+            if (couplingScores.containsKey(classname)) {
+
+                int oldScore = couplingScores.get(classname);
+                int newScore = simulatedCouplingScores.get(classname);
+
+                System.out.println(
+                        classname + ": " + oldScore + " -> " + newScore
+                );
+            }
+        }
+
+        System.out.println("\nSimulated Project Metrics:");
+        System.out.println("Dependency Counts: " + simulatedDependencyCounts);
+        System.out.println("Dependent Counts: " + simulatedDependentCounts);
+        System.out.println("Coupling Scores: " + simulatedCouplingScores);
+
     }
 
 }
