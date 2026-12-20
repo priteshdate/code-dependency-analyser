@@ -331,6 +331,20 @@ public class Main {
         System.out.println("Dependent Counts: " + simulatedDependentCounts);
         System.out.println("Coupling Scores: " + simulatedCouplingScores);
 
+        ProjectAnalysisExporter exporter = new ProjectAnalysisExporter();
+
+        exporter.exportAnalysis(
+                classNames,
+                dependencies,
+                reverseDependencies,
+                impactResults,
+                detectedCycles,
+                dependencyCounts,
+                dependentCounts,
+                couplingScores,
+                rankedClasses
+        );
+
     }
 
 }

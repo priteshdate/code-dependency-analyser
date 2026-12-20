@@ -1,0 +1,65 @@
+{
+  "totalClasses" : 5,
+  "totalDependencies" : 8,
+  "totalCycles" : 3,
+  "classNames" : [ "UserRepository", "UserService", "NotificationService", "BaseService", "PaymentService" ],
+  "dependencies" : {
+    "UserRepository" : [ "UserService", "PaymentService" ],
+    "UserService" : [ "UserRepository", "NotificationService", "PaymentService" ],
+    "NotificationService" : [ ],
+    "BaseService" : [ ],
+    "PaymentService" : [ "UserRepository", "UserService", "BaseService" ]
+  },
+  "reverseDependencies" : {
+    "UserRepository" : [ "UserService", "PaymentService" ],
+    "UserService" : [ "UserRepository", "PaymentService" ],
+    "NotificationService" : [ "UserService" ],
+    "BaseService" : [ "PaymentService" ],
+    "PaymentService" : [ "UserRepository", "UserService" ]
+  },
+  "impactResults" : {
+    "UserRepository" : [ "UserService", "PaymentService" ],
+    "UserService" : [ "UserRepository", "PaymentService" ],
+    "NotificationService" : [ "UserService", "UserRepository", "PaymentService" ],
+    "BaseService" : [ "PaymentService", "UserRepository", "UserService" ],
+    "PaymentService" : [ "UserRepository", "UserService" ]
+  },
+  "cycles" : [ [ "UserRepository", "UserService", "UserRepository" ], [ "UserRepository", "UserService", "PaymentService", "UserRepository" ], [ "UserService", "PaymentService", "UserService" ] ],
+  "dependencyCounts" : {
+    "UserRepository" : 2,
+    "UserService" : 3,
+    "NotificationService" : 0,
+    "BaseService" : 0,
+    "PaymentService" : 3
+  },
+  "dependentCounts" : {
+    "UserRepository" : 2,
+    "UserService" : 2,
+    "NotificationService" : 1,
+    "BaseService" : 1,
+    "PaymentService" : 2
+  },
+  "couplingScores" : {
+    "UserRepository" : 4,
+    "UserService" : 5,
+    "NotificationService" : 1,
+    "BaseService" : 1,
+    "PaymentService" : 5
+  },
+  "rankings" : [ {
+    "className" : "UserService",
+    "couplingScore" : 5
+  }, {
+    "className" : "PaymentService",
+    "couplingScore" : 5
+  }, {
+    "className" : "UserRepository",
+    "couplingScore" : 4
+  }, {
+    "className" : "NotificationService",
+    "couplingScore" : 1
+  }, {
+    "className" : "BaseService",
+    "couplingScore" : 1
+  } ]
+}
