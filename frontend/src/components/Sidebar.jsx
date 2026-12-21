@@ -1,33 +1,28 @@
+import { Box, ArrowRightLeft, RefreshCw } from 'lucide-react'
 
 function Sidebar({ projectData }) {
+    const stats = [
+        { label: 'Classes', value: projectData.totalClasses, icon: Box },
+        { label: 'Dependencies', value: projectData.totalDependencies, icon: ArrowRightLeft },
+        { label: 'Cycles', value: projectData.totalCycles, icon: RefreshCw },
+    ]
+
     return (
-        <aside className="w-64 border-r border-zinc-800 p-4">
-            <h2 className="text-sm font-semibold text-zinc-400 mb-4">
-                PROJECT OVERVIEW
+        <aside className="shrink-0 border-b border-[#232830] bg-[#12151a] lg:w-56 lg:border-r lg:border-b-0">
+            <h2 className="border-b border-[#232830] px-4 py-3 text-xs font-semibold text-zinc-400">
+                Project overview
             </h2>
 
-            <div className="space-y-3">
-                <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-3">
-                    <p className="text-xs text-zinc-500">Total Classes</p>
-                    <p className="text-2xl font-semibold">
-                        {projectData.totalClasses}
-                    </p>
-                </div>
-
-                <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-3">
-                    <p className="text-xs text-zinc-500">Total Dependencies</p>
-                    <p className="text-2xl font-semibold">
-                        {projectData.totalDependencies}
-                    </p>
-                </div>
-
-                <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-3">
-                    <p className="text-xs text-zinc-500">Circular Dependencies</p>
-                    <p className="text-2xl font-semibold">
-                        {projectData.totalCycles}
-                    </p>
-                </div>
-            </div>
+            <dl className="grid grid-cols-3 lg:grid-cols-1">
+                {stats.map(({ label, value, icon: Icon }) => (
+                    <div key={label} className="border-b border-[#232830] px-4 py-3">
+                        <dt className="flex items-center gap-2 text-xs text-zinc-500">
+                            <Icon size={13} /> {label}
+                        </dt>
+                        <dd className="mt-1 text-2xl font-semibold tabular-nums text-white">{value}</dd>
+                    </div>
+                ))}
+            </dl>
         </aside>
     )
 }

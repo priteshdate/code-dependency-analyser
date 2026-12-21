@@ -9,6 +9,7 @@ function App() {
     const [projectData, setProjectData] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
+    const [selectedClass, setSelectedClass] = useState(null)
 
     useEffect(() => {
 
@@ -31,26 +32,31 @@ function App() {
     }, [])
 
     if (loading) {
-        return <div>Loading analysis...</div>
+        return <div className="grid h-screen place-items-center text-sm text-zinc-400">Loading analysis...</div>
     }
 
     if (error) {
-        return <div>{error}</div>
+        return <div className="grid h-screen place-items-center text-sm text-red-400">{error}</div>
     }
 
     return (
-        <div className="min-h-screen bg-zinc-950 text-white">
+        <div className="flex min-h-dvh flex-col bg-[#0b0d10] text-zinc-200 antialiased lg:h-dvh">
             <Header />
 
-            <div className="flex">
+            <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
                 <Sidebar  projectData={projectData}/>
-                <GraphWorkspace  projectData={projectData}/>
-                <DetailsPanel  projectData={projectData}/>
+                <GraphWorkspace
+                    projectData={projectData}
+                    selectedClass={selectedClass}
+                    setSelectedClass={setSelectedClass}
+                />
+                <DetailsPanel  projectData={projectData}
+                               selectedClass={selectedClass}
+                               setSelectedClass={setSelectedClass}
+                />
             </div>
         </div>
     )
 }
 
 export default App
-
-
