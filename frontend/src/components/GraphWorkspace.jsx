@@ -54,7 +54,9 @@ function GraphWorkspace({ projectData, selectedClass, setSelectedClass }) {
                         'shape': 'round-rectangle',
                         'text-wrap': 'wrap',
                         'border-width': 1,
-                        'border-color': '#4c8dff'
+                        'border-color': '#4c8dff',
+                        'transition-property': 'background-color, border-color, border-width, opacity',
+                        'transition-duration': window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0s' : '0.25s'
                     }
                 },
                 {

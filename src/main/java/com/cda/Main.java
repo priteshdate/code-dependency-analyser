@@ -342,7 +342,15 @@ public class Main {
                 dependencyCounts,
                 dependentCounts,
                 couplingScores,
-                rankedClasses
+                rankedClasses,
+                sortedClasses,
+                selectedClasses,
+                simulatedGraph,
+                simulatedDependencyCounts,
+                simulatedDependentCounts,
+                simulatedCouplingScores,
+                originalTotalCoupling,
+                simulatedTotalCoupling
         );
 
     }
