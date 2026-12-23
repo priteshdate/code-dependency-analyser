@@ -14,7 +14,7 @@ function App() {
     const consolidationState = useState({ picked: [], result: null, error: null, busy: null })
 
     useEffect(() => {
-        fetch('/project-data.json')
+        fetch('/api/analysis')
             .then((response) => {
                 if (!response.ok) throw new Error('Failed to load project data')
                 return response.json()

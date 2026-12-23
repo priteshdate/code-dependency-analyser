@@ -11,7 +11,7 @@ import java.util.*;
 
 public class ProjectAnalysisExporter {
 
-    public void exportAnalysis(
+    public Map<String, Object> exportAnalysis(
             Set<String> classNames,
             Map<String, Set<String>> dependencies,
             Map<String, Set<String>> reverseDependencies,
@@ -33,11 +33,9 @@ public class ProjectAnalysisExporter {
 
         Map<String, Object> projectData = new LinkedHashMap<>();
 
-        // Basic project information
         projectData.put("totalClasses", classNames.size());
 
         int totalDependencies = 0;
-
         for (Set<String> classDependencies : dependencies.values()) {
             totalDependencies += classDependencies.size();
         }
@@ -45,64 +43,40 @@ public class ProjectAnalysisExporter {
         projectData.put("totalDependencies", totalDependencies);
         projectData.put("totalCycles", detectedCycles.size());
 
-        // Dependency analysis
         projectData.put("classNames", classNames);
         projectData.put("dependencies", dependencies);
         projectData.put("reverseDependencies", reverseDependencies);
         projectData.put("impactResults", impactResults);
         projectData.put("cycles", detectedCycles);
 
-        // Project metrics
         projectData.put("dependencyCounts", dependencyCounts);
         projectData.put("dependentCounts", dependentCounts);
         projectData.put("couplingScores", couplingScores);
 
-        // Class rankings
         List<Map<String, Object>> rankings = new ArrayList<>();
 
         for (Map.Entry<String, Integer> entry : rankedClasses) {
             Map<String, Object> ranking = new LinkedHashMap<>();
-
             ranking.put("className", entry.getKey());
             ranking.put("couplingScore", entry.getValue());
-
             rankings.add(ranking);
         }
 
         projectData.put("rankings", rankings);
 
-        // Topological sorting
         Map<String, Object> topologicalSort = new LinkedHashMap<>();
-
         topologicalSort.put("order", sortedClasses);
-        topologicalSort.put(
-                "valid",
-                sortedClasses.size() == classNames.size()
-        );
+        topologicalSort.put("valid", sortedClasses.size() == classNames.size());
 
         projectData.put("topologicalSort", topologicalSort);
 
-        // Consolidation analysis
         Map<String, Object> consolidation = new LinkedHashMap<>();
 
         consolidation.put("selectedClasses", selectedClasses);
         consolidation.put("simulatedGraph", simulatedGraph);
-
-        consolidation.put(
-                "simulatedDependencyCounts",
-                simulatedDependencyCounts
-        );
-
-        consolidation.put(
-                "simulatedDependentCounts",
-                simulatedDependentCounts
-        );
-
-        consolidation.put(
-                "simulatedCouplingScores",
-                simulatedCouplingScores
-        );
-
+        consolidation.put("simulatedDependencyCounts", simulatedDependencyCounts);
+        consolidation.put("simulatedDependentCounts", simulatedDependentCounts);
+        consolidation.put("simulatedCouplingScores", simulatedCouplingScores);
         consolidation.put("originalTotalCoupling", originalTotalCoupling);
         consolidation.put("simulatedTotalCoupling", simulatedTotalCoupling);
 
@@ -122,10 +96,8 @@ public class ProjectAnalysisExporter {
         }
 
         consolidation.put("couplingStatus", couplingStatus);
-
         projectData.put("consolidation", consolidation);
 
-        // Export JSON
         ObjectMapper mapper = new ObjectMapper();
         mapper.enable(SerializationFeature.INDENT_OUTPUT);
 
@@ -138,5 +110,7 @@ public class ProjectAnalysisExporter {
         mapper.writeValue(outputPath.toFile(), projectData);
 
         System.out.println("\nAnalysis exported to: " + outputPath);
+
+        return projectData;
     }
 }

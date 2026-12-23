@@ -72,21 +72,20 @@ function ConsolidationView({ projectData, state: [state, setState] }) {
             const response = await fetch('/api/consolidation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ classes: picked }),
+                body: JSON.stringify({ selectedClasses: picked }),
             })
             if (!response.ok) throw new Error(`Java service returned status ${response.status}. Check that the consolidation endpoint is running.`)
             const data = await response.json()
-            const echoed = data.selectedClasses || []
+            const resultData = data.consolidation
+            const echoed = resultData?.selectedClasses || []
             if (echoed.length !== picked.length || !picked.every((n) => echoed.includes(n))) {
                 throw new Error('The response was for a different set of classes, so it was not shown.')
             }
-            finish({ result: data })
+            finish({ result: resultData })
         } catch (err) {
             finish({ error: err.message })
         }
     }
-
-    const saved = projectData.consolidation
 
     return (
         <>
@@ -132,12 +131,6 @@ function ConsolidationView({ projectData, state: [state, setState] }) {
             {busy === key && <div className="skeleton h-40" />}
             {error && <p role="alert" className="fade-in rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">Simulation failed. {error}</p>}
             {result && <Result data={result} originals={originals} />}
-            {saved && !result && (
-                <details className="text-xs text-zinc-400">
-                    <summary className="cursor-pointer py-2">Saved result from the last Java export (not your selection): {saved.selectedClasses.join(', ')}</summary>
-                    <Result data={saved} originals={originals} />
-                </details>
-            )}
         </>
     )
 }

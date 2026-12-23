@@ -67,34 +67,34 @@
     "valid" : false
   },
   "consolidation" : {
-    "selectedClasses" : [ "UserRepository", "UserService" ],
+    "selectedClasses" : [ "UserService", "BaseService" ],
     "simulatedGraph" : {
-      "HypotheticalMergedClass" : [ "NotificationService", "PaymentService" ],
+      "UserRepository" : [ "HypotheticalMergedClass", "PaymentService" ],
+      "HypotheticalMergedClass" : [ "UserRepository", "NotificationService", "PaymentService" ],
       "NotificationService" : [ ],
-      "BaseService" : [ ],
-      "PaymentService" : [ "HypotheticalMergedClass", "BaseService" ]
+      "PaymentService" : [ "UserRepository", "HypotheticalMergedClass" ]
     },
     "simulatedDependencyCounts" : {
-      "HypotheticalMergedClass" : 2,
+      "UserRepository" : 2,
+      "HypotheticalMergedClass" : 3,
       "NotificationService" : 0,
-      "BaseService" : 0,
       "PaymentService" : 2
     },
     "simulatedDependentCounts" : {
-      "HypotheticalMergedClass" : 1,
+      "UserRepository" : 2,
+      "HypotheticalMergedClass" : 2,
       "NotificationService" : 1,
-      "BaseService" : 1,
-      "PaymentService" : 1
+      "PaymentService" : 2
     },
     "simulatedCouplingScores" : {
-      "HypotheticalMergedClass" : 3,
+      "UserRepository" : 4,
+      "HypotheticalMergedClass" : 5,
       "NotificationService" : 1,
-      "BaseService" : 1,
-      "PaymentService" : 3
+      "PaymentService" : 4
     },
     "originalTotalCoupling" : 16,
-    "simulatedTotalCoupling" : 8,
-    "couplingDifference" : -8,
+    "simulatedTotalCoupling" : 14,
+    "couplingDifference" : -2,
     "couplingStatus" : "decreased"
   }
 }
