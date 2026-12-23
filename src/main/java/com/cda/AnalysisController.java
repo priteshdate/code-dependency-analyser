@@ -19,7 +19,14 @@ public class AnalysisController {
     @GetMapping("/api/analysis")
     public Map<String, Object> getAnalysis() throws IOException {
 
-        return Main.analyzeProject(new HashSet<>(), Path.of("Sample_Project"));
+        Map<String, Object> result = Main.analyzeProject(
+                new HashSet<>(),
+                Path.of("Sample_Project")
+        );
+
+        result.put("projectId", "00000000-0000-0000-0000-000000000001");
+
+        return result;
     }
 
     @PostMapping("/api/analysis/upload")

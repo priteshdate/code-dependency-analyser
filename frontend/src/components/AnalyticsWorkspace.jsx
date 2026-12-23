@@ -1,4 +1,5 @@
 import ConsolidationView from './ConsolidationView.jsx'
+import { ArrowUpRight, ShieldAlert } from 'lucide-react'
 
 export const card = 'rounded-xl border border-[#1e2740] bg-[#0d1220] p-4 shadow-lg shadow-black/20'
 
@@ -63,6 +64,28 @@ function AnalyticsWorkspace({ view, projectData, setSelectedClass, consolidation
                 ))}
             </>
         )
+    } else if (view === 'impact') {
+        const impactRankings = Object.entries(projectData.impactResults)
+            .map(([className, impacted]) => ({ className, impacted }))
+            .sort((a, b) => b.impacted.length - a.impacted.length)
+        const maxImpact = impactRankings[0]?.impacted.length || 1
+        const atRisk = impactRankings.filter(item => item.impacted.length > 0).length
+        title = 'Impact Analysis'
+        help = 'Shows the transitive reach of a class: the code that may be affected when it changes.'
+        body = <>
+            <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
+                <Metric label="Classes with downstream impact" value={atRisk} hint="Classes that affect at least one other class" color="text-violet-300" />
+                <Metric label="Highest impact radius" value={impactRankings[0]?.impacted.length ?? 0} hint="Largest number of downstream classes" color="text-amber-300" />
+                <Metric label="Classes analyzed" value={impactRankings.length} />
+            </div>
+            {!impactRankings.length && <Empty>No impact results available.</Empty>}
+            <div className={`${card} overflow-hidden p-0`}>
+                <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3"><div><h3 className="text-xs font-semibold text-slate-200">Change impact ranking</h3><p className="mt-0.5 text-[11px] text-slate-500">Select a class to inspect its complete impact set.</p></div><ShieldAlert size={16} className="text-amber-400" /></div>
+                <div className="divide-y divide-slate-800/80">
+                    {impactRankings.map((item, index) => <button key={item.className} onClick={() => setSelectedClass(item.className)} className="group grid w-full grid-cols-[2rem_minmax(0,1fr)_3rem] items-center gap-3 px-4 py-3 text-left transition hover:bg-slate-800/50"><span className="text-xs tabular-nums text-slate-600">{String(index + 1).padStart(2, '0')}</span><span><span className="block truncate font-mono text-xs text-slate-200 group-hover:text-blue-300">{item.className}</span><span className="mt-1 block h-1 overflow-hidden rounded-full bg-slate-800"><span className="block h-full rounded-full bg-violet-400/80" style={{ width: `${(item.impacted.length / maxImpact) * 100}%` }} /></span></span><span className="flex items-center justify-end gap-1 text-xs tabular-nums text-violet-300">{item.impacted.length}<ArrowUpRight size={12} /></span></button>)}
+                </div>
+            </div>
+        </>
     } else if (view === 'coupling') {
         const total = Object.values(couplingScores).reduce((a, b) => a + b, 0)
         const max = rankings[0]?.couplingScore || 1

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import cytoscape from 'cytoscape'
 import { Search, X, LoaderCircle } from 'lucide-react'
 import { card } from './AnalyticsWorkspace'
@@ -50,7 +50,7 @@ function Result({ data, originals }) {
 function ConsolidationView({ projectData, state: [state, setState] }) {
     const [query, setQuery] = useState('')
     const [open, setOpen] = useState(false)
-    const originals = useRef(Object.keys(projectData.dependencies)).current
+    const originals = useMemo(() => Object.keys(projectData.dependencies), [projectData.dependencies])
     const { picked, result, error, busy } = state
     const key = JSON.stringify(picked)
     const matches = originals.filter((n) => !picked.includes(n) && n.toLowerCase().includes(query.toLowerCase()))
@@ -72,7 +72,10 @@ function ConsolidationView({ projectData, state: [state, setState] }) {
             const response = await fetch('/api/consolidation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ selectedClasses: picked }),
+                body: JSON.stringify({
+                    selectedClasses: picked,
+                    projectId: projectData.projectId
+                }),
             })
             if (!response.ok) throw new Error(`Java service returned status ${response.status}. Check that the consolidation endpoint is running.`)
             const data = await response.json()

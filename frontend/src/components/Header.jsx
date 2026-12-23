@@ -1,23 +1,26 @@
 
 import { useRef } from 'react'
-import { Network, Settings, FolderUp, LoaderCircle } from 'lucide-react'
+import { Braces, ChevronRight, CircleCheck, CircleAlert, FolderUp, LoaderCircle } from 'lucide-react'
 
 function Header({ projectData, onFolderUpload, uploading, uploadError }) {
     const cycles = projectData.totalCycles
     const folderInput = useRef(null)
 
     return (
-        <header className="flex min-h-12 shrink-0 items-center gap-3 border-b border-[#1e2740] bg-[#0d1220] px-4">
+        <header className="flex min-h-[4.5rem] shrink-0 items-center gap-3 border-b border-slate-800/90 bg-[#0b1120] px-4 sm:px-6">
+            <div className="grid size-9 shrink-0 place-items-center rounded-xl border border-blue-400/25 bg-blue-500/10 text-blue-300 shadow-lg shadow-blue-950/30">
+                <Braces size={19} strokeWidth={2.2} />
+            </div>
+            <div className="min-w-0">
+                <h1 className="truncate text-sm font-semibold tracking-tight text-slate-100">Code Dependency Analyzer</h1>
+                <div className="mt-0.5 hidden items-center gap-1 text-[11px] text-slate-500 sm:flex">
+                    <span>Workspace</span><ChevronRight size={11} /><span className="font-medium text-slate-400">Java project</span>
+                </div>
+            </div>
 
-            <Network size={18} className="shrink-0 text-blue-400" />
-
-            <h1 className="truncate text-sm font-semibold text-white">
-                Code Dependency Analyzer
-            </h1>
-
-            <span className="ml-auto flex shrink-0 items-center gap-2 text-xs text-zinc-400">
-                <span className={`size-2 rounded-full ${cycles ? 'bg-red-400' : 'bg-green-400'}`} />
-                Analysis loaded, {cycles} {cycles === 1 ? 'cycle' : 'cycles'}
+            <span className="ml-auto hidden shrink-0 items-center gap-2 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs text-slate-400 md:flex">
+                {cycles ? <CircleAlert size={13} className="text-amber-400" /> : <CircleCheck size={13} className="text-emerald-400" />}
+                Analysis ready · {cycles} {cycles === 1 ? 'cycle' : 'cycles'}
             </span>
 
             <input
@@ -32,7 +35,7 @@ function Header({ projectData, onFolderUpload, uploading, uploadError }) {
             <button
                 onClick={() => folderInput.current?.click()}
                 disabled={uploading}
-                className="flex shrink-0 items-center gap-2 rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300 hover:bg-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex shrink-0 items-center gap-2 rounded-lg border border-blue-400/30 bg-blue-500 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {uploading ? (
                     <LoaderCircle size={14} className="animate-spin" />

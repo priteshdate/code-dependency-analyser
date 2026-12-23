@@ -1,156 +1,355 @@
 {
-  "totalClasses" : 15,
-  "totalDependencies" : 1,
-  "totalCycles" : 0,
-  "classNames" : [ "ProjectMetrics", "HealthController", "CodeDependencyAnalyzerApplication", "TopologicalSorter", "ConsolidationAnalyser", "ProjectAnalysisExporter", "AnalysisController", "CycleDetector", "JavaSourceParser", "JavaClass", "ConsolidationRequest", "ConsolidationController", "ProjectScanner", "Main", "ImpactAnalyser" ],
+  "totalClasses" : 25,
+  "totalDependencies" : 68,
+  "totalCycles" : 2,
+  "classNames" : [ "Account", "User", "AccountRepository", "UpiPaymentGateway", "UserRepository", "PaymentController", "PaymentGateway", "BaseSecurityService", "TransactionValidator", "UserController", "PaymentService", "AuditLogger", "TransactionService", "UserService", "TransactionRepository", "NotificationService", "EmailNotifier", "Payment", "CardPaymentGateway", "Transaction", "AuthorizationService", "TransactionController", "AuthenticationService", "AccountService", "Beneficiary" ],
   "dependencies" : {
-    "ProjectMetrics" : [ ],
-    "HealthController" : [ ],
-    "CodeDependencyAnalyzerApplication" : [ ],
-    "TopologicalSorter" : [ ],
-    "ConsolidationAnalyser" : [ ],
-    "ProjectAnalysisExporter" : [ ],
-    "AnalysisController" : [ ],
-    "CycleDetector" : [ ],
-    "JavaSourceParser" : [ ],
-    "JavaClass" : [ ],
-    "ConsolidationRequest" : [ ],
-    "ConsolidationController" : [ "ConsolidationRequest" ],
-    "ProjectScanner" : [ ],
-    "Main" : [ ],
-    "ImpactAnalyser" : [ ]
+    "Account" : [ "User" ],
+    "User" : [ ],
+    "AccountRepository" : [ "Account", "User" ],
+    "UpiPaymentGateway" : [ "Payment", "AuditLogger", "PaymentGateway" ],
+    "UserRepository" : [ "User" ],
+    "PaymentController" : [ "Payment", "TransactionService", "AuthorizationService", "AccountService", "AuthenticationService", "Beneficiary" ],
+    "PaymentGateway" : [ "Payment" ],
+    "BaseSecurityService" : [ "AuditLogger", "User" ],
+    "TransactionValidator" : [ "Payment", "Transaction" ],
+    "UserController" : [ "User", "UserService", "AuthenticationService" ],
+    "PaymentService" : [ "Payment", "AuditLogger", "TransactionService", "PaymentGateway", "TransactionValidator", "NotificationService" ],
+    "AuditLogger" : [ ],
+    "TransactionService" : [ "Account", "Payment", "AuditLogger", "Transaction", "TransactionRepository", "TransactionValidator", "AccountService", "PaymentService", "Beneficiary" ],
+    "UserService" : [ "UserRepository", "AuditLogger", "User", "AccountService" ],
+    "TransactionRepository" : [ "Account", "Transaction" ],
+    "NotificationService" : [ "EmailNotifier", "AuditLogger", "UserService" ],
+    "EmailNotifier" : [ "User" ],
+    "Payment" : [ "Transaction", "Beneficiary" ],
+    "CardPaymentGateway" : [ "Payment", "AuditLogger", "PaymentGateway" ],
+    "Transaction" : [ "Account" ],
+    "AuthorizationService" : [ "Account", "User", "BaseSecurityService" ],
+    "TransactionController" : [ "TransactionService", "AuthorizationService", "AccountService", "AuthenticationService" ],
+    "AuthenticationService" : [ "UserRepository", "User", "BaseSecurityService" ],
+    "AccountService" : [ "Account", "AuditLogger", "User", "AccountRepository", "NotificationService" ],
+    "Beneficiary" : [ "User" ]
   },
   "reverseDependencies" : {
-    "ConsolidationRequest" : [ "ConsolidationController" ]
+    "Account" : [ "Transaction", "TransactionService", "AuthorizationService", "TransactionRepository", "AccountRepository", "AccountService" ],
+    "AuditLogger" : [ "UpiPaymentGateway", "CardPaymentGateway", "TransactionService", "UserService", "BaseSecurityService", "NotificationService", "AccountService", "PaymentService" ],
+    "User" : [ "Account", "EmailNotifier", "UserRepository", "AuthorizationService", "UserService", "BaseSecurityService", "AccountRepository", "UserController", "AuthenticationService", "AccountService", "Beneficiary" ],
+    "TransactionService" : [ "PaymentController", "TransactionController", "PaymentService" ],
+    "UserService" : [ "UserController", "NotificationService" ],
+    "TransactionRepository" : [ "TransactionService" ],
+    "AccountRepository" : [ "AccountService" ],
+    "NotificationService" : [ "AccountService", "PaymentService" ],
+    "EmailNotifier" : [ "NotificationService" ],
+    "Payment" : [ "UpiPaymentGateway", "CardPaymentGateway", "PaymentController", "TransactionService", "PaymentGateway", "TransactionValidator", "PaymentService" ],
+    "UserRepository" : [ "UserService", "AuthenticationService" ],
+    "Transaction" : [ "Payment", "TransactionService", "TransactionRepository", "TransactionValidator" ],
+    "AuthorizationService" : [ "PaymentController", "TransactionController" ],
+    "PaymentGateway" : [ "UpiPaymentGateway", "CardPaymentGateway", "PaymentService" ],
+    "BaseSecurityService" : [ "AuthorizationService", "AuthenticationService" ],
+    "TransactionValidator" : [ "TransactionService", "PaymentService" ],
+    "AuthenticationService" : [ "PaymentController", "UserController", "TransactionController" ],
+    "AccountService" : [ "PaymentController", "TransactionService", "UserService", "TransactionController" ],
+    "PaymentService" : [ "TransactionService" ],
+    "Beneficiary" : [ "Payment", "PaymentController", "TransactionService" ]
   },
   "impactResults" : {
-    "ProjectMetrics" : [ ],
-    "HealthController" : [ ],
-    "CodeDependencyAnalyzerApplication" : [ ],
-    "TopologicalSorter" : [ ],
-    "ConsolidationAnalyser" : [ ],
-    "ProjectAnalysisExporter" : [ ],
-    "AnalysisController" : [ ],
-    "CycleDetector" : [ ],
-    "JavaSourceParser" : [ ],
-    "JavaClass" : [ ],
-    "ConsolidationRequest" : [ "ConsolidationController" ],
-    "ConsolidationController" : [ ],
-    "ProjectScanner" : [ ],
-    "Main" : [ ],
-    "ImpactAnalyser" : [ ]
+    "Account" : [ "Transaction", "TransactionService", "AuthorizationService", "TransactionRepository", "AccountRepository", "AccountService", "Payment", "TransactionValidator", "PaymentController", "TransactionController", "PaymentService", "UserService", "UpiPaymentGateway", "CardPaymentGateway", "PaymentGateway", "UserController", "NotificationService" ],
+    "User" : [ "Account", "EmailNotifier", "UserRepository", "AuthorizationService", "UserService", "BaseSecurityService", "AccountRepository", "UserController", "AuthenticationService", "AccountService", "Beneficiary", "Transaction", "TransactionService", "TransactionRepository", "NotificationService", "PaymentController", "TransactionController", "Payment", "TransactionValidator", "PaymentService", "UpiPaymentGateway", "CardPaymentGateway", "PaymentGateway" ],
+    "AccountRepository" : [ "AccountService", "PaymentController", "TransactionService", "UserService", "TransactionController", "PaymentService", "UserController", "NotificationService" ],
+    "UpiPaymentGateway" : [ ],
+    "UserRepository" : [ "UserService", "AuthenticationService", "UserController", "NotificationService", "PaymentController", "TransactionController", "AccountService", "PaymentService", "TransactionService" ],
+    "PaymentController" : [ ],
+    "PaymentGateway" : [ "UpiPaymentGateway", "CardPaymentGateway", "PaymentService", "TransactionService", "PaymentController", "TransactionController" ],
+    "BaseSecurityService" : [ "AuthorizationService", "AuthenticationService", "PaymentController", "TransactionController", "UserController" ],
+    "TransactionValidator" : [ "TransactionService", "PaymentService", "PaymentController", "TransactionController" ],
+    "UserController" : [ ],
+    "PaymentService" : [ "TransactionService", "PaymentController", "TransactionController" ],
+    "AuditLogger" : [ "UpiPaymentGateway", "CardPaymentGateway", "TransactionService", "UserService", "BaseSecurityService", "NotificationService", "AccountService", "PaymentService", "PaymentController", "TransactionController", "UserController", "AuthorizationService", "AuthenticationService" ],
+    "TransactionService" : [ "PaymentController", "TransactionController", "PaymentService" ],
+    "UserService" : [ "UserController", "NotificationService", "AccountService", "PaymentService", "PaymentController", "TransactionService", "TransactionController" ],
+    "TransactionRepository" : [ "TransactionService", "PaymentController", "TransactionController", "PaymentService" ],
+    "NotificationService" : [ "AccountService", "PaymentService", "PaymentController", "TransactionService", "UserService", "TransactionController", "UserController" ],
+    "EmailNotifier" : [ "NotificationService", "AccountService", "PaymentService", "PaymentController", "TransactionService", "UserService", "TransactionController", "UserController" ],
+    "Payment" : [ "UpiPaymentGateway", "CardPaymentGateway", "PaymentController", "TransactionService", "PaymentGateway", "TransactionValidator", "PaymentService", "TransactionController" ],
+    "CardPaymentGateway" : [ ],
+    "Transaction" : [ "Payment", "TransactionService", "TransactionRepository", "TransactionValidator", "UpiPaymentGateway", "CardPaymentGateway", "PaymentController", "PaymentGateway", "PaymentService", "TransactionController" ],
+    "AuthorizationService" : [ "PaymentController", "TransactionController" ],
+    "TransactionController" : [ ],
+    "AuthenticationService" : [ "PaymentController", "UserController", "TransactionController" ],
+    "AccountService" : [ "PaymentController", "TransactionService", "UserService", "TransactionController", "PaymentService", "UserController", "NotificationService" ],
+    "Beneficiary" : [ "Payment", "PaymentController", "TransactionService", "UpiPaymentGateway", "CardPaymentGateway", "PaymentGateway", "TransactionValidator", "PaymentService", "TransactionController" ]
   },
-  "cycles" : [ ],
+  "cycles" : [ [ "AccountService", "NotificationService", "UserService", "AccountService" ], [ "TransactionService", "PaymentService", "TransactionService" ] ],
   "dependencyCounts" : {
-    "ProjectMetrics" : 0,
-    "HealthController" : 0,
-    "CodeDependencyAnalyzerApplication" : 0,
-    "TopologicalSorter" : 0,
-    "ConsolidationAnalyser" : 0,
-    "ProjectAnalysisExporter" : 0,
-    "AnalysisController" : 0,
-    "CycleDetector" : 0,
-    "JavaSourceParser" : 0,
-    "JavaClass" : 0,
-    "ConsolidationRequest" : 0,
-    "ConsolidationController" : 1,
-    "ProjectScanner" : 0,
-    "Main" : 0,
-    "ImpactAnalyser" : 0
+    "Account" : 1,
+    "User" : 0,
+    "AccountRepository" : 2,
+    "UpiPaymentGateway" : 3,
+    "UserRepository" : 1,
+    "PaymentController" : 6,
+    "PaymentGateway" : 1,
+    "BaseSecurityService" : 2,
+    "TransactionValidator" : 2,
+    "UserController" : 3,
+    "PaymentService" : 6,
+    "AuditLogger" : 0,
+    "TransactionService" : 9,
+    "UserService" : 4,
+    "TransactionRepository" : 2,
+    "NotificationService" : 3,
+    "EmailNotifier" : 1,
+    "Payment" : 2,
+    "CardPaymentGateway" : 3,
+    "Transaction" : 1,
+    "AuthorizationService" : 3,
+    "TransactionController" : 4,
+    "AuthenticationService" : 3,
+    "AccountService" : 5,
+    "Beneficiary" : 1
   },
   "dependentCounts" : {
-    "ProjectMetrics" : 0,
-    "HealthController" : 0,
-    "CodeDependencyAnalyzerApplication" : 0,
-    "TopologicalSorter" : 0,
-    "ConsolidationAnalyser" : 0,
-    "ProjectAnalysisExporter" : 0,
-    "AnalysisController" : 0,
-    "CycleDetector" : 0,
-    "JavaSourceParser" : 0,
-    "JavaClass" : 0,
-    "ConsolidationRequest" : 1,
-    "ConsolidationController" : 0,
-    "ProjectScanner" : 0,
-    "Main" : 0,
-    "ImpactAnalyser" : 0
+    "Account" : 6,
+    "User" : 11,
+    "AccountRepository" : 1,
+    "UpiPaymentGateway" : 0,
+    "UserRepository" : 2,
+    "PaymentController" : 0,
+    "PaymentGateway" : 3,
+    "BaseSecurityService" : 2,
+    "TransactionValidator" : 2,
+    "UserController" : 0,
+    "PaymentService" : 1,
+    "AuditLogger" : 8,
+    "TransactionService" : 3,
+    "UserService" : 2,
+    "TransactionRepository" : 1,
+    "NotificationService" : 2,
+    "EmailNotifier" : 1,
+    "Payment" : 7,
+    "CardPaymentGateway" : 0,
+    "Transaction" : 4,
+    "AuthorizationService" : 2,
+    "TransactionController" : 0,
+    "AuthenticationService" : 3,
+    "AccountService" : 4,
+    "Beneficiary" : 3
   },
   "couplingScores" : {
-    "ProjectMetrics" : 0,
-    "HealthController" : 0,
-    "CodeDependencyAnalyzerApplication" : 0,
-    "TopologicalSorter" : 0,
-    "ConsolidationAnalyser" : 0,
-    "ProjectAnalysisExporter" : 0,
-    "AnalysisController" : 0,
-    "CycleDetector" : 0,
-    "JavaSourceParser" : 0,
-    "JavaClass" : 0,
-    "ConsolidationRequest" : 1,
-    "ConsolidationController" : 1,
-    "ProjectScanner" : 0,
-    "Main" : 0,
-    "ImpactAnalyser" : 0
+    "Account" : 7,
+    "User" : 11,
+    "AccountRepository" : 3,
+    "UpiPaymentGateway" : 3,
+    "UserRepository" : 3,
+    "PaymentController" : 6,
+    "PaymentGateway" : 4,
+    "BaseSecurityService" : 4,
+    "TransactionValidator" : 4,
+    "UserController" : 3,
+    "PaymentService" : 7,
+    "AuditLogger" : 8,
+    "TransactionService" : 12,
+    "UserService" : 6,
+    "TransactionRepository" : 3,
+    "NotificationService" : 5,
+    "EmailNotifier" : 2,
+    "Payment" : 9,
+    "CardPaymentGateway" : 3,
+    "Transaction" : 5,
+    "AuthorizationService" : 5,
+    "TransactionController" : 4,
+    "AuthenticationService" : 6,
+    "AccountService" : 9,
+    "Beneficiary" : 4
   },
   "rankings" : [ {
-    "className" : "ConsolidationRequest",
-    "couplingScore" : 1
+    "className" : "TransactionService",
+    "couplingScore" : 12
   }, {
-    "className" : "ConsolidationController",
-    "couplingScore" : 1
+    "className" : "User",
+    "couplingScore" : 11
   }, {
-    "className" : "ProjectMetrics",
-    "couplingScore" : 0
+    "className" : "Payment",
+    "couplingScore" : 9
   }, {
-    "className" : "HealthController",
-    "couplingScore" : 0
+    "className" : "AccountService",
+    "couplingScore" : 9
   }, {
-    "className" : "CodeDependencyAnalyzerApplication",
-    "couplingScore" : 0
+    "className" : "AuditLogger",
+    "couplingScore" : 8
   }, {
-    "className" : "TopologicalSorter",
-    "couplingScore" : 0
+    "className" : "Account",
+    "couplingScore" : 7
   }, {
-    "className" : "ConsolidationAnalyser",
-    "couplingScore" : 0
+    "className" : "PaymentService",
+    "couplingScore" : 7
   }, {
-    "className" : "ProjectAnalysisExporter",
-    "couplingScore" : 0
+    "className" : "PaymentController",
+    "couplingScore" : 6
   }, {
-    "className" : "AnalysisController",
-    "couplingScore" : 0
+    "className" : "UserService",
+    "couplingScore" : 6
   }, {
-    "className" : "CycleDetector",
-    "couplingScore" : 0
+    "className" : "AuthenticationService",
+    "couplingScore" : 6
   }, {
-    "className" : "JavaSourceParser",
-    "couplingScore" : 0
+    "className" : "NotificationService",
+    "couplingScore" : 5
   }, {
-    "className" : "JavaClass",
-    "couplingScore" : 0
+    "className" : "Transaction",
+    "couplingScore" : 5
   }, {
-    "className" : "ProjectScanner",
-    "couplingScore" : 0
+    "className" : "AuthorizationService",
+    "couplingScore" : 5
   }, {
-    "className" : "Main",
-    "couplingScore" : 0
+    "className" : "PaymentGateway",
+    "couplingScore" : 4
   }, {
-    "className" : "ImpactAnalyser",
-    "couplingScore" : 0
+    "className" : "BaseSecurityService",
+    "couplingScore" : 4
+  }, {
+    "className" : "TransactionValidator",
+    "couplingScore" : 4
+  }, {
+    "className" : "TransactionController",
+    "couplingScore" : 4
+  }, {
+    "className" : "Beneficiary",
+    "couplingScore" : 4
+  }, {
+    "className" : "AccountRepository",
+    "couplingScore" : 3
+  }, {
+    "className" : "UpiPaymentGateway",
+    "couplingScore" : 3
+  }, {
+    "className" : "UserRepository",
+    "couplingScore" : 3
+  }, {
+    "className" : "UserController",
+    "couplingScore" : 3
+  }, {
+    "className" : "TransactionRepository",
+    "couplingScore" : 3
+  }, {
+    "className" : "CardPaymentGateway",
+    "couplingScore" : 3
+  }, {
+    "className" : "EmailNotifier",
+    "couplingScore" : 2
   } ],
   "topologicalSort" : {
-    "order" : [ "ProjectMetrics", "HealthController", "CodeDependencyAnalyzerApplication", "TopologicalSorter", "ConsolidationAnalyser", "ProjectAnalysisExporter", "AnalysisController", "CycleDetector", "JavaSourceParser", "JavaClass", "ConsolidationRequest", "ProjectScanner", "Main", "ImpactAnalyser", "ConsolidationController" ],
-    "valid" : true
+    "order" : [ "User", "AuditLogger", "Account", "EmailNotifier", "UserRepository", "Beneficiary", "BaseSecurityService", "Transaction", "AccountRepository", "AuthorizationService", "AuthenticationService", "Payment", "TransactionRepository", "PaymentGateway", "TransactionValidator", "UpiPaymentGateway", "CardPaymentGateway" ],
+    "valid" : false
   },
   "consolidation" : {
-    "selectedClasses" : [ ],
-    "simulatedGraph" : { },
-    "simulatedDependencyCounts" : { },
-    "simulatedDependentCounts" : { },
-    "simulatedCouplingScores" : { },
-    "originalTotalCoupling" : 2,
-    "simulatedTotalCoupling" : 0,
-    "couplingDifference" : -2,
-    "couplingStatus" : "decreased"
+    "selectedClasses" : [ "User", "PaymentController" ],
+    "simulatedGraph" : {
+      "Account" : [ "HypotheticalMergedClass" ],
+      "AccountRepository" : [ "Account", "HypotheticalMergedClass" ],
+      "UpiPaymentGateway" : [ "Payment", "AuditLogger", "PaymentGateway" ],
+      "UserRepository" : [ "HypotheticalMergedClass" ],
+      "PaymentGateway" : [ "Payment" ],
+      "HypotheticalMergedClass" : [ "Payment", "TransactionService", "AuthorizationService", "AccountService", "AuthenticationService", "Beneficiary" ],
+      "BaseSecurityService" : [ "AuditLogger", "HypotheticalMergedClass" ],
+      "TransactionValidator" : [ "Payment", "Transaction" ],
+      "UserController" : [ "UserService", "HypotheticalMergedClass", "AuthenticationService" ],
+      "PaymentService" : [ "Payment", "AuditLogger", "TransactionService", "PaymentGateway", "TransactionValidator", "NotificationService" ],
+      "AuditLogger" : [ ],
+      "TransactionService" : [ "Account", "Payment", "AuditLogger", "Transaction", "TransactionRepository", "TransactionValidator", "AccountService", "PaymentService", "Beneficiary" ],
+      "UserService" : [ "UserRepository", "AuditLogger", "HypotheticalMergedClass", "AccountService" ],
+      "TransactionRepository" : [ "Account", "Transaction" ],
+      "NotificationService" : [ "EmailNotifier", "AuditLogger", "UserService" ],
+      "EmailNotifier" : [ "HypotheticalMergedClass" ],
+      "Payment" : [ "Transaction", "Beneficiary" ],
+      "CardPaymentGateway" : [ "Payment", "AuditLogger", "PaymentGateway" ],
+      "Transaction" : [ "Account" ],
+      "AuthorizationService" : [ "Account", "HypotheticalMergedClass", "BaseSecurityService" ],
+      "TransactionController" : [ "TransactionService", "AuthorizationService", "AccountService", "AuthenticationService" ],
+      "AuthenticationService" : [ "UserRepository", "HypotheticalMergedClass", "BaseSecurityService" ],
+      "AccountService" : [ "Account", "AuditLogger", "HypotheticalMergedClass", "AccountRepository", "NotificationService" ],
+      "Beneficiary" : [ "HypotheticalMergedClass" ]
+    },
+    "simulatedDependencyCounts" : {
+      "Account" : 1,
+      "AuditLogger" : 0,
+      "TransactionService" : 9,
+      "UserService" : 4,
+      "TransactionRepository" : 2,
+      "AccountRepository" : 2,
+      "NotificationService" : 3,
+      "EmailNotifier" : 1,
+      "UpiPaymentGateway" : 3,
+      "Payment" : 2,
+      "UserRepository" : 1,
+      "CardPaymentGateway" : 3,
+      "Transaction" : 1,
+      "AuthorizationService" : 3,
+      "PaymentGateway" : 1,
+      "HypotheticalMergedClass" : 6,
+      "BaseSecurityService" : 2,
+      "TransactionValidator" : 2,
+      "UserController" : 3,
+      "TransactionController" : 4,
+      "AuthenticationService" : 3,
+      "AccountService" : 5,
+      "PaymentService" : 6,
+      "Beneficiary" : 1
+    },
+    "simulatedDependentCounts" : {
+      "Account" : 6,
+      "AuditLogger" : 8,
+      "TransactionService" : 3,
+      "UserService" : 2,
+      "TransactionRepository" : 1,
+      "AccountRepository" : 1,
+      "NotificationService" : 2,
+      "EmailNotifier" : 1,
+      "UpiPaymentGateway" : 0,
+      "Payment" : 7,
+      "UserRepository" : 2,
+      "CardPaymentGateway" : 0,
+      "Transaction" : 4,
+      "AuthorizationService" : 2,
+      "PaymentGateway" : 3,
+      "HypotheticalMergedClass" : 11,
+      "BaseSecurityService" : 2,
+      "TransactionValidator" : 2,
+      "UserController" : 0,
+      "TransactionController" : 0,
+      "AuthenticationService" : 3,
+      "AccountService" : 4,
+      "PaymentService" : 1,
+      "Beneficiary" : 3
+    },
+    "simulatedCouplingScores" : {
+      "Account" : 7,
+      "AuditLogger" : 8,
+      "TransactionService" : 12,
+      "UserService" : 6,
+      "TransactionRepository" : 3,
+      "AccountRepository" : 3,
+      "NotificationService" : 5,
+      "EmailNotifier" : 2,
+      "UpiPaymentGateway" : 3,
+      "Payment" : 9,
+      "UserRepository" : 3,
+      "CardPaymentGateway" : 3,
+      "Transaction" : 5,
+      "AuthorizationService" : 5,
+      "PaymentGateway" : 4,
+      "HypotheticalMergedClass" : 17,
+      "BaseSecurityService" : 4,
+      "TransactionValidator" : 4,
+      "UserController" : 3,
+      "TransactionController" : 4,
+      "AuthenticationService" : 6,
+      "AccountService" : 9,
+      "PaymentService" : 7,
+      "Beneficiary" : 4
+    },
+    "originalTotalCoupling" : 136,
+    "simulatedTotalCoupling" : 136,
+    "couplingDifference" : 0,
+    "couplingStatus" : "unchanged"
   }
 }

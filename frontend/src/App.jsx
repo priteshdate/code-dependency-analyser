@@ -125,7 +125,7 @@ function App() {
                 uploadError={uploadError}
             />
 
-            <div className="flex flex-col lg:h-[calc(100dvh-3rem)] lg:flex-row">
+            <div className="flex flex-col lg:h-[calc(100dvh-4.5rem)] lg:flex-row">
 
                 <Sidebar
                     projectData={projectData}
