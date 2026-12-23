@@ -120,6 +120,50 @@ code-dependency-analyser/
 └── README.md
 ```
 
+## 📸 Screenshots
+
+### 1. Project Dashboard
+
+The main dashboard provides an overview of the analysed codebase, including class information and dependency statistics.
+
+![Project Dashboard](screenshots/Dashboard.png)
+
+![Dashboard with Selected Class](screenshots/Dashboard_class_selected.png)
+
+### 2. Dependency Analysis
+
+Visualise relationships between classes and understand how changes to one class can affect other parts of the project.
+
+**Impact Analysis**
+
+![Impact Analysis](screenshots/Impact_analysis.png)
+
+**Circular Dependency Detection**
+
+![Circular Dependency](screenshots/Circular_dependency.png)
+
+**Coupling Score**
+
+![Coupling Score](screenshots/Coupling_score.png)
+
+### 3. Graph Algorithms
+
+Analyse the dependency structure using topological sorting to understand class ordering and dependency relationships.
+
+![Topological Sort](screenshots/Topological_Sort.png)
+
+### 4. Consolidation Simulation
+
+Experiment with merging selected classes and examine the resulting dependency structure and coupling changes without modifying the original project.
+
+**Consolidation Analysis**
+
+![Consolidation Analysis](screenshots/Consolidation_Analysis.png)
+
+**Consolidated Dependency Graph**
+
+![Consolidation Analysis Graph](screenshots/Consolidation_Analysis_Graph.png)
+
 ## Installation & Setup
 
 ### Prerequisites
