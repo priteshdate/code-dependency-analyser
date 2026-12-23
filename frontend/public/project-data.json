@@ -1,99 +1,155 @@
 {
-  "totalClasses" : 5,
-  "totalDependencies" : 8,
-  "totalCycles" : 3,
-  "classNames" : [ "UserRepository", "UserService", "NotificationService", "BaseService", "PaymentService" ],
+  "totalClasses" : 15,
+  "totalDependencies" : 1,
+  "totalCycles" : 0,
+  "classNames" : [ "ProjectMetrics", "HealthController", "CodeDependencyAnalyzerApplication", "TopologicalSorter", "ConsolidationAnalyser", "ProjectAnalysisExporter", "AnalysisController", "CycleDetector", "JavaSourceParser", "JavaClass", "ConsolidationRequest", "ConsolidationController", "ProjectScanner", "Main", "ImpactAnalyser" ],
   "dependencies" : {
-    "UserRepository" : [ "UserService", "PaymentService" ],
-    "UserService" : [ "UserRepository", "NotificationService", "PaymentService" ],
-    "NotificationService" : [ ],
-    "BaseService" : [ ],
-    "PaymentService" : [ "UserRepository", "UserService", "BaseService" ]
+    "ProjectMetrics" : [ ],
+    "HealthController" : [ ],
+    "CodeDependencyAnalyzerApplication" : [ ],
+    "TopologicalSorter" : [ ],
+    "ConsolidationAnalyser" : [ ],
+    "ProjectAnalysisExporter" : [ ],
+    "AnalysisController" : [ ],
+    "CycleDetector" : [ ],
+    "JavaSourceParser" : [ ],
+    "JavaClass" : [ ],
+    "ConsolidationRequest" : [ ],
+    "ConsolidationController" : [ "ConsolidationRequest" ],
+    "ProjectScanner" : [ ],
+    "Main" : [ ],
+    "ImpactAnalyser" : [ ]
   },
   "reverseDependencies" : {
-    "UserRepository" : [ "UserService", "PaymentService" ],
-    "UserService" : [ "UserRepository", "PaymentService" ],
-    "NotificationService" : [ "UserService" ],
-    "BaseService" : [ "PaymentService" ],
-    "PaymentService" : [ "UserRepository", "UserService" ]
+    "ConsolidationRequest" : [ "ConsolidationController" ]
   },
   "impactResults" : {
-    "UserRepository" : [ "UserService", "PaymentService" ],
-    "UserService" : [ "UserRepository", "PaymentService" ],
-    "NotificationService" : [ "UserService", "UserRepository", "PaymentService" ],
-    "BaseService" : [ "PaymentService", "UserRepository", "UserService" ],
-    "PaymentService" : [ "UserRepository", "UserService" ]
+    "ProjectMetrics" : [ ],
+    "HealthController" : [ ],
+    "CodeDependencyAnalyzerApplication" : [ ],
+    "TopologicalSorter" : [ ],
+    "ConsolidationAnalyser" : [ ],
+    "ProjectAnalysisExporter" : [ ],
+    "AnalysisController" : [ ],
+    "CycleDetector" : [ ],
+    "JavaSourceParser" : [ ],
+    "JavaClass" : [ ],
+    "ConsolidationRequest" : [ "ConsolidationController" ],
+    "ConsolidationController" : [ ],
+    "ProjectScanner" : [ ],
+    "Main" : [ ],
+    "ImpactAnalyser" : [ ]
   },
-  "cycles" : [ [ "UserRepository", "UserService", "UserRepository" ], [ "UserRepository", "UserService", "PaymentService", "UserRepository" ], [ "UserService", "PaymentService", "UserService" ] ],
+  "cycles" : [ ],
   "dependencyCounts" : {
-    "UserRepository" : 2,
-    "UserService" : 3,
-    "NotificationService" : 0,
-    "BaseService" : 0,
-    "PaymentService" : 3
+    "ProjectMetrics" : 0,
+    "HealthController" : 0,
+    "CodeDependencyAnalyzerApplication" : 0,
+    "TopologicalSorter" : 0,
+    "ConsolidationAnalyser" : 0,
+    "ProjectAnalysisExporter" : 0,
+    "AnalysisController" : 0,
+    "CycleDetector" : 0,
+    "JavaSourceParser" : 0,
+    "JavaClass" : 0,
+    "ConsolidationRequest" : 0,
+    "ConsolidationController" : 1,
+    "ProjectScanner" : 0,
+    "Main" : 0,
+    "ImpactAnalyser" : 0
   },
   "dependentCounts" : {
-    "UserRepository" : 2,
-    "UserService" : 2,
-    "NotificationService" : 1,
-    "BaseService" : 1,
-    "PaymentService" : 2
+    "ProjectMetrics" : 0,
+    "HealthController" : 0,
+    "CodeDependencyAnalyzerApplication" : 0,
+    "TopologicalSorter" : 0,
+    "ConsolidationAnalyser" : 0,
+    "ProjectAnalysisExporter" : 0,
+    "AnalysisController" : 0,
+    "CycleDetector" : 0,
+    "JavaSourceParser" : 0,
+    "JavaClass" : 0,
+    "ConsolidationRequest" : 1,
+    "ConsolidationController" : 0,
+    "ProjectScanner" : 0,
+    "Main" : 0,
+    "ImpactAnalyser" : 0
   },
   "couplingScores" : {
-    "UserRepository" : 4,
-    "UserService" : 5,
-    "NotificationService" : 1,
-    "BaseService" : 1,
-    "PaymentService" : 5
+    "ProjectMetrics" : 0,
+    "HealthController" : 0,
+    "CodeDependencyAnalyzerApplication" : 0,
+    "TopologicalSorter" : 0,
+    "ConsolidationAnalyser" : 0,
+    "ProjectAnalysisExporter" : 0,
+    "AnalysisController" : 0,
+    "CycleDetector" : 0,
+    "JavaSourceParser" : 0,
+    "JavaClass" : 0,
+    "ConsolidationRequest" : 1,
+    "ConsolidationController" : 1,
+    "ProjectScanner" : 0,
+    "Main" : 0,
+    "ImpactAnalyser" : 0
   },
   "rankings" : [ {
-    "className" : "UserService",
-    "couplingScore" : 5
-  }, {
-    "className" : "PaymentService",
-    "couplingScore" : 5
-  }, {
-    "className" : "UserRepository",
-    "couplingScore" : 4
-  }, {
-    "className" : "NotificationService",
+    "className" : "ConsolidationRequest",
     "couplingScore" : 1
   }, {
-    "className" : "BaseService",
+    "className" : "ConsolidationController",
     "couplingScore" : 1
+  }, {
+    "className" : "ProjectMetrics",
+    "couplingScore" : 0
+  }, {
+    "className" : "HealthController",
+    "couplingScore" : 0
+  }, {
+    "className" : "CodeDependencyAnalyzerApplication",
+    "couplingScore" : 0
+  }, {
+    "className" : "TopologicalSorter",
+    "couplingScore" : 0
+  }, {
+    "className" : "ConsolidationAnalyser",
+    "couplingScore" : 0
+  }, {
+    "className" : "ProjectAnalysisExporter",
+    "couplingScore" : 0
+  }, {
+    "className" : "AnalysisController",
+    "couplingScore" : 0
+  }, {
+    "className" : "CycleDetector",
+    "couplingScore" : 0
+  }, {
+    "className" : "JavaSourceParser",
+    "couplingScore" : 0
+  }, {
+    "className" : "JavaClass",
+    "couplingScore" : 0
+  }, {
+    "className" : "ProjectScanner",
+    "couplingScore" : 0
+  }, {
+    "className" : "Main",
+    "couplingScore" : 0
+  }, {
+    "className" : "ImpactAnalyser",
+    "couplingScore" : 0
   } ],
   "topologicalSort" : {
-    "order" : [ "NotificationService", "BaseService" ],
-    "valid" : false
+    "order" : [ "ProjectMetrics", "HealthController", "CodeDependencyAnalyzerApplication", "TopologicalSorter", "ConsolidationAnalyser", "ProjectAnalysisExporter", "AnalysisController", "CycleDetector", "JavaSourceParser", "JavaClass", "ConsolidationRequest", "ProjectScanner", "Main", "ImpactAnalyser", "ConsolidationController" ],
+    "valid" : true
   },
   "consolidation" : {
-    "selectedClasses" : [ "UserService", "BaseService" ],
-    "simulatedGraph" : {
-      "UserRepository" : [ "HypotheticalMergedClass", "PaymentService" ],
-      "HypotheticalMergedClass" : [ "UserRepository", "NotificationService", "PaymentService" ],
-      "NotificationService" : [ ],
-      "PaymentService" : [ "UserRepository", "HypotheticalMergedClass" ]
-    },
-    "simulatedDependencyCounts" : {
-      "UserRepository" : 2,
-      "HypotheticalMergedClass" : 3,
-      "NotificationService" : 0,
-      "PaymentService" : 2
-    },
-    "simulatedDependentCounts" : {
-      "UserRepository" : 2,
-      "HypotheticalMergedClass" : 2,
-      "NotificationService" : 1,
-      "PaymentService" : 2
-    },
-    "simulatedCouplingScores" : {
-      "UserRepository" : 4,
-      "HypotheticalMergedClass" : 5,
-      "NotificationService" : 1,
-      "PaymentService" : 4
-    },
-    "originalTotalCoupling" : 16,
-    "simulatedTotalCoupling" : 14,
+    "selectedClasses" : [ ],
+    "simulatedGraph" : { },
+    "simulatedDependencyCounts" : { },
+    "simulatedDependentCounts" : { },
+    "simulatedCouplingScores" : { },
+    "originalTotalCoupling" : 2,
+    "simulatedTotalCoupling" : 0,
     "couplingDifference" : -2,
     "couplingStatus" : "decreased"
   }

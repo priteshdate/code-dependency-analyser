@@ -7,6 +7,12 @@ target/
 .idea/
 *.iml
 
+# Local Spring Boot configuration
+src/main/resources/application.properties
+
+# Uploaded user projects
+uploads/
+
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml

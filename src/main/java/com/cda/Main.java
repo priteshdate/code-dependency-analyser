@@ -31,13 +31,14 @@ public class Main {
             selectedClasses.add(classname);
         }
 
-        analyzeProject(selectedClasses);
+        analyzeProject(selectedClasses,  Path.of("Sample_Project"));
 
         System.out.println("Analysis completed successfully.");
     }
 
     public static Map<String, Object> analyzeProject(
-            Set<String> selectedClasses
+            Set<String> selectedClasses,
+            Path root
     ) throws IOException {
 
         ArrayList<JavaClass> classes = new ArrayList<>();
@@ -54,7 +55,6 @@ public class Main {
         System.out.println("Code Dependency Analyzer Started");
 
         ProjectScanner ps = new ProjectScanner();
-        Path root = Path.of("Sample_Project");
         List<Path> javaFiles = ps.findJavaFiles(root);
 
         JavaSourceParser jsp = new JavaSourceParser();
